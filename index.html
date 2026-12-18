@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulidor de prompts: convierte tu idea en un prompt claro</title>
+  <meta name="description" content="Escribe tu idea como te salga y recibe un prompt claro, listo para pegar en ChatGPT o Claude. Gratis y sin cuenta.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b3401f'/%3E%3Cpath d='M9 22l9-9 3 3-9 9H9z' fill='%23fff'/%3E%3Cpath d='M20 9l3 3 2-2-3-3z' fill='%23fff'/%3E%3Ccircle cx='24' cy='20' r='1.6' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <main id="principal" class="contenedor">
+    <header class="cabecera">
+      <h1>Pulidor de prompts</h1>
+      <p class="subtitulo">Escribe tu idea como te salga. Te la devuelvo como un prompt claro para ChatGPT o Claude.</p>
+    </header>
+
+    <form id="formulario" class="tarjeta" novalidate>
+      <label for="texto" class="etiqueta">Tu idea</label>
+      <textarea id="texto" name="texto" rows="6" maxlength="2000" required
+        placeholder="kiero q me ayude a aser un post para vender mis pasteles en insta"
+        aria-describedby="contador"></textarea>
+      <p id="contador" class="contador" aria-live="off"><span id="cuenta">0</span>/2000</p>
+
+      <fieldset class="ejemplos">
+        <legend>¿No sabes por dónde empezar? Prueba con un ejemplo</legend>
+        <div class="ejemplos-botones">
+          <button type="button" class="secundario" data-ejemplo="negocio">Un negocio</button>
+          <button type="button" class="secundario" data-ejemplo="estudiante">Un estudiante</button>
+          <button type="button" class="secundario" data-ejemplo="oficina">Un trabajo de oficina</button>
+        </div>
+      </fieldset>
+
+      <button type="submit" id="pulir" class="primario">Pulir mi prompt</button>
+
+      <p id="error" class="error" role="alert" hidden></p>
+    </form>
+
+    <section id="resultado" class="tarjeta resultado" aria-labelledby="titulo-resultado" hidden>
+      <div class="resultado-cabecera">
+        <h2 id="titulo-resultado">Tu prompt pulido</h2>
+        <button type="button" id="copiar" class="secundario">Copiar</button>
+      </div>
+      <pre id="prompt" class="prompt" aria-live="polite" tabindex="0"></pre>
+      <p id="insignia" class="insignia"></p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Hecho para el hackatón Merry Shipmas · Funciona con modelos abiertos en Nebius Token Factory ·
+      <a href="https://github.com/carrerable/pulidor-prompts" target="_blank" rel="noopener">Código en GitHub</a></p>
+    <p>por <a href="https://www.instagram.com/carrerable/" target="_blank" rel="noopener">@carrerable</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

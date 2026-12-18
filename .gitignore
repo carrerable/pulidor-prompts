@@ -1,0 +1,10 @@
+.env
+.env*.local
+node_modules
+.vercel
+
+# Internos (no se publican)
+STATUS.md
+CLAUDE.md
+docs/planes/
+docs/investigacion.md
