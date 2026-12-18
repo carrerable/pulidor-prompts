@@ -42,9 +42,13 @@
     <section id="resultado" class="tarjeta resultado" aria-labelledby="titulo-resultado" hidden>
       <div class="resultado-cabecera">
         <h2 id="titulo-resultado">Tu prompt pulido</h2>
-        <button type="button" id="copiar" class="secundario">Copiar</button>
       </div>
       <pre id="prompt" class="prompt" aria-live="polite" tabindex="0"></pre>
+      <div class="acciones-resultado">
+        <button type="button" id="copiar" class="primario copiar-grande">Copiar prompt</button>
+        <a id="abrir-chatgpt" class="secundario enlace-ia" href="#" target="_blank" rel="noopener">Abrir en ChatGPT</a>
+        <a id="abrir-claude" class="secundario enlace-ia" href="#" target="_blank" rel="noopener">Abrir en Claude</a>
+      </div>
       <p id="aviso" class="aviso" role="status" aria-live="polite" hidden></p>
       <p id="insignia" class="insignia"></p>
     </section>

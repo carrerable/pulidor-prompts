@@ -138,7 +138,21 @@ button:disabled { cursor: not-allowed; background: transparent; color: var(--tex
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
-#copiar.copiado { color: var(--ok-fg); border-color: var(--ok-fg); }
+.acciones-resultado { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-4); }
+.acciones-resultado .copiar-grande { width: 100%; min-width: 0; }
+.enlace-ia {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 160px;
+  min-height: 44px;
+  padding: var(--s-2) var(--s-4);
+  border: 2px solid var(--borde);
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+#copiar.copiado { background: transparent; color: var(--ok-fg); border-color: var(--ok-fg); }
 
 .pie { padding: var(--s-5) var(--s-4); text-align: center; color: var(--texto-2); font-size: 1rem; border-top: 1px solid var(--borde-suave); }
 .pie p { margin: 0 auto var(--s-2); max-width: 720px; }

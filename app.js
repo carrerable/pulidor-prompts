@@ -24,6 +24,17 @@ globalThis.copiarConPlanB = function (texto, deps) {
   return Promise.resolve(porExec());
 };
 
+// Quita las marcas de negrita markdown (** y __) del texto del modelo.
+globalThis.quitarMarcas = function (texto) {
+  return String(texto).replace(/\*\*|__/g, '');
+};
+
+// Enlaces para abrir el prompt ya escrito en ChatGPT y Claude.
+globalThis.enlacesIA = function (texto) {
+  var q = encodeURIComponent(texto);
+  return { chatgpt: 'https://chatgpt.com/?q=' + q, claude: 'https://claude.ai/new?q=' + q };
+};
+
 (function () {
   'use strict';
   if (typeof document === 'undefined') { return; }
@@ -74,10 +85,13 @@ globalThis.copiarConPlanB = function (texto, deps) {
   }
 
   function mostrarResultado(datos) {
-    promptEl.textContent = datos.prompt;
+    promptEl.textContent = globalThis.quitarMarcas(datos.prompt);
+    var enlaces = globalThis.enlacesIA(promptEl.textContent);
+    document.getElementById('abrir-chatgpt').href = enlaces.chatgpt;
+    document.getElementById('abrir-claude').href = enlaces.claude;
     insignia.textContent = 'Modelo: ' + datos.modelo + ' · ' + formatoSegundos(datos.ms) + ' s';
     resultado.hidden = false;
-    btnCopiar.textContent = 'Copiar';
+    btnCopiar.textContent = 'Copiar prompt';
     btnCopiar.classList.remove('copiado');
     avisoEl.hidden = true;
     resultado.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
@@ -89,7 +103,7 @@ globalThis.copiarConPlanB = function (texto, deps) {
       return new Promise(function (ok) {
         setTimeout(function () {
           ok({
-            prompt: 'Actúa como un experto en marketing para redes sociales.\n\nObjetivo: crear una publicación de Instagram para vender pasteles de cumpleaños.\n\nContexto: soy dueño de un negocio pequeño de pasteles y tengo una promoción esta semana.\n\nTareas:\n1. Escribe 3 opciones de texto para la publicación.\n2. Sugiere 5 hashtags relevantes.\n3. Propone una idea de foto o video.\n\nRestricciones: tono cercano y alegre, máximo 80 palabras por opción.\n\nResultado esperado: tres textos listos para copiar y pegar, con los hashtags y la idea visual.',
+            prompt: 'Actúa como un experto en marketing para redes sociales.\n\n**Objetivo:** crear una publicación de Instagram para vender pasteles de cumpleaños.\n\nContexto: soy dueño de un negocio pequeño de pasteles y tengo una promoción esta semana.\n\nTareas:\n1. Escribe 3 opciones de texto para la publicación.\n2. Sugiere 5 hashtags relevantes.\n3. Propone una idea de foto o video.\n\nRestricciones: tono cercano y alegre, máximo 80 palabras por opción.\n\nResultado esperado: tres textos listos para copiar y pegar, con los hashtags y la idea visual.',
             modelo: 'Qwen/Qwen3-30B-A3B-Instruct-2507',
             ms: 1840
           });
@@ -188,7 +202,7 @@ globalThis.copiarConPlanB = function (texto, deps) {
         btnCopiar.classList.add('copiado');
         clearTimeout(timerCopiar);
         timerCopiar = setTimeout(function () {
-          btnCopiar.textContent = 'Copiar';
+          btnCopiar.textContent = 'Copiar prompt';
           btnCopiar.classList.remove('copiado');
         }, 2500);
       } else {
