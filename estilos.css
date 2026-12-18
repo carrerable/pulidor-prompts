@@ -110,7 +110,9 @@ button:disabled { cursor: not-allowed; background: transparent; color: var(--tex
   overflow-wrap: anywhere;
 }
 .error::before { content: "✕ "; font-weight: 700; }
-.error[hidden], .resultado[hidden] { display: none; }
+.error[hidden], .resultado[hidden], .aviso[hidden] { display: none; }
+.aviso { margin: var(--s-3) 0 0; padding: var(--s-3); font-size: 1rem; border: 1px solid var(--borde-suave); border-radius: 8px; background: var(--tarjeta, transparent); color: var(--texto); }
+.aviso::before { content: "ℹ "; font-weight: 700; }
 
 .resultado-cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); margin-bottom: var(--s-3); }
 .prompt {

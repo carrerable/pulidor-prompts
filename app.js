@@ -3,8 +3,30 @@
  * Modo demo: abre la página con ?demo=1 para ver un resultado de ejemplo sin llamar al backend
  * (sirve para revisar el diseño con un servidor estático). ?demo=error simula un error del servidor.
  */
+/*
+ * Copiar con plan B: (1) API del portapapeles; (2) execCommand('copy'); (3) seleccionar el texto.
+ * Las dependencias se inyectan para poder probarlo sin navegador.
+ * Devuelve una promesa con 'copiado' o 'seleccionado'.
+ */
+globalThis.copiarConPlanB = function (texto, deps) {
+  var porExec = function () {
+    var ok = false;
+    try { ok = deps.execCopiar(texto) === true; } catch (e) { ok = false; }
+    if (ok) { return 'copiado'; }
+    try { deps.seleccionar(); } catch (e) { /* sin selección posible */ }
+    return 'seleccionado';
+  };
+  if (deps.clipboard && typeof deps.clipboard.writeText === 'function') {
+    var intento;
+    try { intento = Promise.resolve(deps.clipboard.writeText(texto)); } catch (e) { intento = Promise.reject(e); }
+    return intento.then(function () { return 'copiado'; }, porExec);
+  }
+  return Promise.resolve(porExec());
+};
+
 (function () {
   'use strict';
+  if (typeof document === 'undefined') { return; }
 
   var EJEMPLOS = {
     negocio: 'kiero q me ayude a aser un post para vender mis pasteles en insta, son pasteles de cumple y tengo promo esta semana',
@@ -22,6 +44,7 @@
   var promptEl = document.getElementById('prompt');
   var insignia = document.getElementById('insignia');
   var btnCopiar = document.getElementById('copiar');
+  var avisoEl = document.getElementById('aviso');
   var params = new URLSearchParams(window.location.search);
   var demo = params.get('demo');
   var timerCopiar = null;
@@ -56,6 +79,7 @@
     resultado.hidden = false;
     btnCopiar.textContent = 'Copiar';
     btnCopiar.classList.remove('copiado');
+    avisoEl.hidden = true;
     resultado.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
   }
 
@@ -126,23 +150,52 @@
     });
   });
 
+  function execCopiar(texto) {
+    var ta = document.createElement('textarea');
+    ta.value = texto;
+    ta.setAttribute('readonly', '');
+    ta.setAttribute('aria-hidden', 'true');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    ta.style.top = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function seleccionarPrompt() {
+    var sel = window.getSelection();
+    var rango = document.createRange();
+    rango.selectNodeContents(promptEl);
+    sel.removeAllRanges();
+    sel.addRange(rango);
+  }
+
   btnCopiar.addEventListener('click', function () {
-    var texto = promptEl.textContent;
-    var listo = function () {
-      btnCopiar.textContent = '¡Copiado!';
-      btnCopiar.classList.add('copiado');
-      clearTimeout(timerCopiar);
-      timerCopiar = setTimeout(function () {
-        btnCopiar.textContent = 'Copiar';
-        btnCopiar.classList.remove('copiado');
-      }, 2500);
-    };
-    var fallo = function () { mostrarError('No pudimos copiar. Selecciona el texto y cópialo a mano.'); };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(texto).then(listo, fallo);
-    } else {
-      fallo();
-    }
+    avisoEl.hidden = true;
+    avisoEl.textContent = '';
+    limpiarError();
+    globalThis.copiarConPlanB(promptEl.textContent, {
+      clipboard: navigator.clipboard,
+      execCopiar: execCopiar,
+      seleccionar: seleccionarPrompt
+    }).then(function (modo) {
+      if (modo === 'copiado') {
+        btnCopiar.textContent = '¡Copiado!';
+        btnCopiar.classList.add('copiado');
+        clearTimeout(timerCopiar);
+        timerCopiar = setTimeout(function () {
+          btnCopiar.textContent = 'Copiar';
+          btnCopiar.classList.remove('copiado');
+        }, 2500);
+      } else {
+        avisoEl.textContent = 'Texto seleccionado: pulsa Ctrl+C (o mantén pulsado en el celular) para copiarlo';
+        avisoEl.hidden = false;
+      }
+    });
   });
 
   actualizarCuenta();
