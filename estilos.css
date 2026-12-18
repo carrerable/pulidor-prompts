@@ -74,10 +74,10 @@ textarea {
   min-height: 140px;
 }
 textarea::placeholder { color: var(--texto-2); }
-.contador { margin: var(--s-1) 0 var(--s-4); text-align: right; color: var(--texto-2); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.contador { margin: var(--s-1) 0 var(--s-4); text-align: right; color: var(--texto-2); font-size: 1rem; font-variant-numeric: tabular-nums; }
 
 .ejemplos { border: 0; padding: 0; margin: 0 0 var(--s-4); min-width: 0; }
-.ejemplos legend { padding: 0; margin-bottom: var(--s-2); color: var(--texto-2); font-size: 0.9375rem; }
+.ejemplos legend { padding: 0; margin-bottom: var(--s-2); color: var(--texto-2); font-size: 1rem; }
 .ejemplos-botones { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 
 button {
@@ -130,18 +130,19 @@ button:disabled { cursor: not-allowed; background: transparent; color: var(--tex
   margin: var(--s-3) 0 0;
   padding: var(--s-1) var(--s-3);
   border: 1px solid var(--borde);
-  border-radius: 999px;
-  font-size: 0.875rem;
+  border-radius: 8px;
+  font-size: 1rem;
   color: var(--texto-2);
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 #copiar.copiado { color: var(--ok-fg); border-color: var(--ok-fg); }
 
-.pie { padding: var(--s-5) var(--s-4); text-align: center; color: var(--texto-2); font-size: 0.875rem; border-top: 1px solid var(--borde-suave); }
+.pie { padding: var(--s-5) var(--s-4); text-align: center; color: var(--texto-2); font-size: 1rem; border-top: 1px solid var(--borde-suave); }
 .pie p { margin: 0 auto var(--s-2); max-width: 720px; }
 a { color: inherit; text-underline-offset: 3px; }
-.pie a { display: inline-block; padding: var(--s-2) var(--s-1); }
+.pie a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 var(--s-2); }
+.pie .enlaces { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 var(--s-2); }
 
 @media (min-width: 768px) {
   .contenedor { padding-top: var(--s-6); }

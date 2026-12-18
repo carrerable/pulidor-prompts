@@ -4,7 +4,7 @@
 It calls an open model through Nebius Token Factory (OpenAI-compatible API) from a single Vercel serverless function; no accounts, no build step.
 Every answer shows the model name and the response time. Built for the Merry Shipmas hackathon (Open Build + Nebius Power-Up).
 
-MODEL_ID: _pendiente_
+MODEL_ID: Qwen/Qwen3-30B-A3B-Instruct-2507
 
 ## Qué es y para quién
 

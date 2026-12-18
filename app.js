@@ -66,7 +66,7 @@
         setTimeout(function () {
           ok({
             prompt: 'Actúa como un experto en marketing para redes sociales.\n\nObjetivo: crear una publicación de Instagram para vender pasteles de cumpleaños.\n\nContexto: soy dueño de un negocio pequeño de pasteles y tengo una promoción esta semana.\n\nTareas:\n1. Escribe 3 opciones de texto para la publicación.\n2. Sugiere 5 hashtags relevantes.\n3. Propone una idea de foto o video.\n\nRestricciones: tono cercano y alegre, máximo 80 palabras por opción.\n\nResultado esperado: tres textos listos para copiar y pegar, con los hashtags y la idea visual.',
-            modelo: 'meta-llama/Meta-Llama-3.1-8B-Instruct',
+            modelo: 'Qwen/Qwen3-30B-A3B-Instruct-2507',
             ms: 1840
           });
         }, 700);
